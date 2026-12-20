@@ -34,7 +34,7 @@
       noBorders: '先秦（前 403 年以前）暂无疆域数据，底图为现代中国', today: '今', ce: '公元', inputPh: '如 -221 或 1368',
       about1: '历·史：按年份浏览中国、欧洲、北美与世界历史的地图。',
       about2: '地图上的历代边界为示意，并非精确的测绘边界。',
-      about3: '版本 1.0 · 2026 年 12 月 20 日发布\n开发者：Kevin Hu（胡祯 Hu Zhen）',
+      about3: '版本 1.0 · 2026 年 12 月 20 日发布\n开发者：Kevin Hu（胡祯）',
       about4: '© 2026 Kevin Hu（胡祯）著作权所有 · 转载或分享请注明出处' },
     en: { brand: 'The Big History', appInstall: 'Install app', appOpen: 'Open app', tabCn: 'China', tabEu: 'Europe', euCur: 'Current period', euSnap: 'Border map', euPeople: 'Key figures', wiki: 'Wikipedia ↗', minorEv: (i, n) => 'Event · ' + i + ' of ' + n, tabAm: 'North America', tabChron: 'Chronicle', tabSea: 'Voyages', tabLit: 'Literati', subMap: 'Historical map', subLit: 'Life journeys and works of Chinese writers', subSea: 'Voyages of Discovery · 1431 → 1836', subAm: 'Historical Atlas of North America', subChron: 'China · Europe · North America side by side', chYear: 'Year', chCn: 'China', chEu: 'Europe', chAm: 'North America', chOnly: 'Only years with events', chMajor: 'Major events only', chHint: 'Click any event to open it on the map', euList: 'Events in this period', euGap: '—', rowPeriod: 'Period', subEu: 'Historical Atlas of Europe & the Mediterranean', sub: 'Historical Atlas of China · Xia → Today', about: 'About', borders: 'Historical borders', prov: 'Modern provinces', ms: 'Stage events',
       cur: 'Current dynasty', phase: 'Border stage', msTitle: 'Events in this stage', prev: '‹ Previous', next: 'Next ›',
@@ -44,7 +44,7 @@
       noBorders: 'No border data before 403 BCE; showing modern China as a base map', today: 'Today', ce: 'BCE | CE', inputPh: 'e.g. -221 or 1368',
       about1: 'The Big History: maps for browsing the history of China, Europe, North America and the world, year by year.',
       about2: 'Historical borders are schematic, not surveyed.',
-      about3: 'Version 1.0 · Released 20 December 2026\nDeveloper: Kevin Hu (胡祯 Hu Zhen)',
+      about3: 'Version 1.0 · Released 20 December 2026\nDeveloper: Kevin Hu (胡祯)',
       about4: '© 2026 Kevin Hu. Please credit the source when sharing.' }
   };
   const ui = (k) => UI[LANG][k];
