@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12262b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="历·史">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="img/icons/favicon-64.png">
+  <link rel="manifest" href="manifest.json">
+  <title>历·史 — 世界历史地图</title>
+  <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+  <meta name="claude:search" content="历·史（The Big History）：中英双语的世界历史地图。华夏、欧洲、北美三张历代疆域地图配可拖动的年份、朝代与大事件时间轴，大航海页在世界地图上画出郑和、哥伦布、麦哲伦、库克等远航路线和停靠日期，大事年表逐年对照中国、欧洲、北美。类似历史地图集、时间线地图。">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.3.2/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.3.2/700.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <h1><span class="seal" data-i18n="brand">历·史</span></h1>
+      <nav id="tabs" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true" data-view="cn" data-i18n="tabCn">华夏</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="eu" data-i18n="tabEu">欧洲</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="am" data-i18n="tabAm">北美</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="sea" data-i18n="tabSea">大航海</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="chron" data-i18n="tabChron">大事年表</button>
+      </nav>
+      <div id="subtabs" class="subtabs" role="tablist">
+        <button class="subtab active" data-view="cn" data-i18n="subMap">疆域地图</button>
+        <button class="subtab" data-view="lit" data-i18n="tabLit">文人墨客</button>
+      </div>
+      <span class="sub" id="sub-cn" data-i18n="sub">中国历史地图 · 夏 → 今</span>
+      <div id="year-display">
+        <button id="app-btn" class="about-btn app-btn" hidden></button>
+        <button id="lang-btn" class="about-btn">EN</button>
+        <button id="about-btn" class="about-btn" aria-expanded="false" aria-controls="about" data-i18n="about">关于</button>
+        <span id="year-text">公元前 770 年</span>
+        <span id="dynasty-badge">春秋</span>
+      </div>
+    </header>
+
+    <div id="about" hidden>
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+    </div>
+    <main id="stage" class="view-cn">
+      <div id="map-wrap">
+        <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="中国历史地图">
+          <g id="layer-world"></g>
+          <g id="layer-land"></g>
+          <g id="layer-borders"></g>
+          <g id="layer-prov-lines"></g>
+          <g id="layer-border-labels"></g>
+          <g id="layer-nb-labels"></g>
+          <g id="layer-capitals"></g>
+          <g id="layer-milestones"></g>
+          <g id="layer-events"></g>
+        </svg>
+        <div id="map-tools">
+          <button id="zoom-in" title="放大">＋</button>
+          <button id="zoom-out" title="缩小">－</button>
+          <button id="zoom-reset" title="复位">⟲</button>
+        </div>
+        <div id="layer-toggles">
+          <label><input type="checkbox" id="tg-borders" checked> <span data-i18n="borders">历代疆域</span></label>
+          <label><input type="checkbox" id="tg-prov"> <span data-i18n="prov">现代省界</span></label>
+          <label><input type="checkbox" id="tg-ms" checked> <span data-i18n="ms">阶段事件</span></label>
+        </div>
+        <div id="map-note"></div>
+      </div>
+
+      <aside id="panel">
+        <section id="event-card" hidden>
+          <div class="card-kicker" id="ev-kicker">重大事件</div>
+          <h2 id="ev-name"></h2>
+          <div id="ev-meta" class="muted"></div>
+          <p id="ev-desc"></p>
+          <a id="ev-wiki" class="wiki-link" target="_blank" rel="noopener" hidden></a>
+          <div class="ev-nav">
+            <button id="ev-prev" data-i18n="prev">‹ 上一件大事</button>
+            <button id="ev-next" data-i18n="next">下一件大事 ›</button>
+          </div>
+        </section>
+        <section id="dynasty-card">
+          <div class="card-kicker" data-i18n="cur">当前朝代</div>
+          <h2 id="dyn-name">—</h2>
+          <div id="dyn-range" class="muted"></div>
+          <div id="dyn-capital" class="muted"></div>
+          <p id="dyn-summary"></p>
+          <div id="cn-people-box" class="people-wrap" hidden><div class="people-h" data-i18n="euPeople">关键人物</div><div id="cn-people" class="people"></div></div>
+          <div id="phase-box" hidden>
+            <div class="card-kicker" data-i18n="phase">疆域阶段</div>
+            <p id="phase-text"></p>
+          </div>
+        </section>
+        <section id="ms-card" hidden>
+          <div class="card-kicker"><span data-i18n="msTitle">本阶段大事</span> <span id="ms-count" class="muted"></span></div>
+          <ol id="ms-list"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <footer id="timeline" class="view-cn">
+      <div id="tl-controls">
+        <button id="play" class="btn" title="自动播放（空格键）">▶</button>
+        <label><span data-i18n="speed">速度</span>
+          <select id="speed">
+            <option value="5" data-i18n="slow">慢</option>
+            <option value="20" selected data-i18n="mid">中</option>
+            <option value="60" data-i18n="fast">快</option>
+          </select>
+        </label>
+        <label><span data-i18n="jump">跳到</span> <input id="year-input" type="number" step="1" placeholder="如 -221 或 1368"> <span data-i18n="yr">年</span></label>
+        <span class="tl-zoom"><span data-i18n="tl">时间轴</span>
+          <button id="tl-zoom-out" class="btn" title="缩小时间轴">－</button>
+          <button id="tl-zoom-in" class="btn" title="放大时间轴">＋</button>
+        </span>
+        <span class="hint" data-i18n="hint">点击或拖动任意一根轴都能选年份 · ←→ 键逐年移动</span>
+      </div>
+      <div id="tl-body">
+        <div id="tl-labels">
+          <div class="tl-row-label" style="top:0" data-i18n="rowYear">年份</div>
+          <div class="tl-row-label" style="top:34px" data-i18n="rowDyn">朝代</div>
+          <div class="tl-row-label" style="top:84px" data-i18n="rowEv">大事件</div>
+        </div>
+        <div id="tl-scroll">
+          <div id="tl-inner">
+            <div id="tl-ruler"></div>
+            <div id="tl-dynasties"></div>
+            <div id="tl-events"></div>
+            <div id="tl-hover"><span></span></div>
+            <div id="tl-cursor"><div class="knob"></div></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <main id="stage-eu" class="view-eu" hidden>
+      <div id="map-wrap-eu" class="map-wrap">
+        <svg id="map-eu" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="欧洲及地中海地图">
+          <g id="eu-base"></g>
+          <g id="eu-borders"></g>
+          <g id="eu-labels"></g>
+          <g id="eu-events"></g>
+        </svg>
+        <div class="map-tools">
+          <button id="eu-zoom-in" title="放大">＋</button>
+          <button id="eu-zoom-out" title="缩小">－</button>
+          <button id="eu-zoom-reset" title="复位">⟲</button>
+        </div>
+        <div id="eu-note" class="map-note-eu"></div>
+      </div>
+      <aside id="panel-eu" class="panel">
+        <section id="eu-ev-card" class="ev-card-eu" hidden>
+          <div class="card-kicker" id="eu-ev-kicker"></div>
+          <h2 id="eu-ev-name"></h2>
+          <div id="eu-ev-meta" class="muted"></div>
+          <p id="eu-ev-desc"></p>
+          <a id="eu-ev-wiki" class="wiki-link" target="_blank" rel="noopener"></a>
+          <div class="ev-nav">
+            <button id="eu-ev-prev" data-i18n="prev">‹ 上一件大事</button>
+            <button id="eu-ev-next" data-i18n="next">下一件大事 ›</button>
+          </div>
+        </section>
+        <section>
+          <div class="card-kicker" data-i18n="euCur">当前时期</div>
+          <h2 id="eu-period">—</h2>
+          <div id="eu-period-range" class="muted"></div>
+          <p id="eu-period-sum"></p>
+          <div id="eu-people-box"><div class="people-h" data-i18n="euPeople">关键人物</div><div id="eu-people" class="people"></div></div>
+          <div class="phase-eu"><span data-i18n="euSnap">疆域图年代</span>：<span id="eu-snap"></span></div>
+        </section>
+        <section id="eu-list-card">
+          <div class="card-kicker" data-i18n="euList">本时期大事</div>
+          <ol id="eu-list"></ol>
+        </section>
+      </aside>
+    </main>
+    <footer id="timeline-eu" class="view-eu tl" hidden>
+      <div class="tl-controls">
+        <button id="eu-play" class="btn">▶</button>
+        <label><span data-i18n="speed">速度</span>
+          <select id="eu-speed">
+            <option value="8" data-i18n="slow">慢</option>
+            <option value="25" selected data-i18n="mid">中</option>
+            <option value="70" data-i18n="fast">快</option>
+          </select>
+        </label>
+        <label><span data-i18n="jump">跳到</span> <input id="eu-year-input" type="number" step="1"> <span data-i18n="yr">年</span></label>
+        <span class="tl-zoom"><span data-i18n="tl">时间轴</span>
+          <button id="eu-tl-out" class="btn">－</button>
+          <button id="eu-tl-in" class="btn">＋</button>
+        </span>
+        <span class="hint" data-i18n="hint"></span>
+      </div>
+      <div id="tl-body-eu" class="tl-body">
+        <div class="tl-labels">
+          <div class="tl-row-label" style="top:0" data-i18n="rowYear">年份</div>
+          <div class="tl-row-label" style="top:34px" data-i18n="rowPeriod">时期</div>
+          <div class="tl-row-label" style="top:84px" data-i18n="rowEv">大事件</div>
+        </div>
+        <div id="tl-scroll-eu" class="tl-scroll">
+          <div id="tl-inner-eu" class="tl-inner">
+            <div id="tl-ruler-eu" class="tl-ruler"></div>
+            <div id="tl-periods-eu" class="tl-periods"></div>
+            <div id="tl-events-eu" class="tl-events"></div>
+            <div id="tl-hover-eu" class="tl-hover"><span></span></div>
+            <div id="tl-cursor-eu" class="tl-cursor-eu"><div class="knob"></div></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <main id="sea" class="view-sea" hidden>
+      <div id="sea-wrap" class="map-wrap">
+        <svg id="map-sea" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="世界航海地图">
+          <g id="sea-grid"></g>
+          <g id="sea-base"></g>
+          <g id="sea-routes"></g>
+          <g id="sea-labels"></g>
+          <g id="sea-tags"></g>
+          <g id="sea-stops"></g>
+        </svg>
+        <div class="map-tools">
+          <button id="sea-zoom-in" title="放大">＋</button>
+          <button id="sea-zoom-out" title="缩小">－</button>
+          <button id="sea-zoom-reset" title="复位">⟲</button>
+        </div>
+      </div>
+      <aside id="panel-sea" class="panel">
+        <section id="sea-card" hidden>
+          <div class="sea-who">
+            <img id="sea-photo" alt="">
+            <div>
+              <div class="card-kicker" id="sea-kicker"></div>
+              <h2 id="sea-name"></h2>
+              <div id="sea-life" class="muted"></div>
+              <div id="sea-nat" class="muted"></div>
+            </div>
+          </div>
+          <h3 id="sea-title"></h3>
+          <dl id="sea-meta"></dl>
+          <div id="sea-kw" class="sea-kw"></div>
+          <p id="sea-sum"></p>
+          <a id="sea-wiki" class="wiki-link" target="_blank" rel="noopener"></a>
+          <div id="sea-stop" class="sea-stop" hidden></div>
+          <div class="card-kicker sea-h" id="sea-stops-h"></div>
+          <ol id="sea-stops-list"></ol>
+          <div class="ev-nav">
+            <button id="sea-prev"></button>
+            <button id="sea-next"></button>
+          </div>
+        </section>
+        <section id="sea-intro">
+          <div class="card-kicker" id="sea-intro-k"></div>
+          <h2 id="sea-intro-h"></h2>
+          <p id="sea-intro-p"></p>
+          <ol id="sea-list"></ol>
+        </section>
+      </aside>
+    </main>
+    <footer id="timeline-sea" class="view-sea" hidden>
+      <div class="tl-controls">
+        <button id="sea-play" class="btn">▶</button>
+        <button id="sea-all" class="btn sea-allbtn"></button>
+        <span id="sea-yr" class="sea-yr"></span>
+        <span class="hint" id="sea-hint"></span>
+      </div>
+      <div id="sea-tl" class="sea-tl">
+        <div id="sea-ruler" class="tl-ruler"></div>
+        <div id="sea-bars"></div>
+        <div id="sea-cursor" class="sea-cursor" hidden><div class="knob"></div></div>
+      </div>
+    </footer>
+    <main id="lit" class="view-lit" hidden>
+      <div id="lit-wrap" class="map-wrap">
+        <svg id="map-lit" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文人行迹地图">
+          <g id="lit-base"></g>
+          <g id="lit-borders"></g>
+          <g id="lit-blabels"></g>
+          <g id="lit-cities"></g>
+          <g id="lit-routes"></g>
+          <g id="lit-stops"></g>
+        </svg>
+        <div class="map-tools">
+          <button id="lit-zoom-in" title="放大">＋</button>
+          <button id="lit-zoom-out" title="缩小">－</button>
+          <button id="lit-zoom-reset" title="复位">⟲</button>
+        </div>
+        <div id="lit-era" class="lit-era"></div>
+        <div id="lit-poem" class="lit-poem" hidden role="dialog"></div>
+      </div>
+      <aside id="panel-lit" class="panel">
+        <section id="lit-card" hidden>
+          <div class="sea-who">
+            <div id="lit-photo" class="lit-photo"></div>
+            <div>
+              <div class="card-kicker" id="lit-kicker"></div>
+              <h2 id="lit-name"></h2>
+              <div id="lit-life" class="muted"></div>
+              <div id="lit-alias" class="muted"></div>
+            </div>
+          </div>
+          <p id="lit-sum"></p>
+          <a id="lit-wiki" class="wiki-link" target="_blank" rel="noopener"></a>
+          <div id="lit-stop" class="lit-stop" hidden></div>
+          <div class="card-kicker sea-h" id="lit-works-h"></div>
+          <ol id="lit-works" class="lit-works"></ol>
+          <div class="card-kicker sea-h" id="lit-stops-h"></div>
+          <ol id="lit-stops-list"></ol>
+        </section>
+        <section id="lit-intro">
+          <div class="card-kicker" id="lit-intro-k"></div>
+          <h2 id="lit-intro-h"></h2>
+          <p id="lit-intro-p"></p>
+          <ol id="lit-list"></ol>
+        </section>
+      </aside>
+    </main>
+    <footer id="timeline-lit" class="view-lit" hidden>
+      <div class="tl-controls">
+        <button id="lit-all" class="btn sea-allbtn"></button>
+        <span id="lit-hint" class="hint"></span>
+      </div>
+      <div id="lit-tl" class="sea-tl">
+        <div id="lit-ruler" class="tl-ruler"></div>
+        <div id="lit-bars" class="sea-bars"></div>
+        <div id="lit-cursor" class="sea-cursor" hidden><div class="knob"></div></div>
+      </div>
+    </footer>
+    <main id="chron" class="view-chron" hidden>
+      <div id="ch-tools">
+        <label><span data-i18n="jump">跳到</span> <input id="ch-jump" type="number" step="1" placeholder="-221"> <span data-i18n="yr">年</span></label>
+        <span id="ch-quick">
+          <button data-y="-2000">-2000</button><button data-y="-500">-500</button><button data-y="1">1</button><button data-y="500">500</button>
+          <button data-y="1000">1000</button><button data-y="1500">1500</button><button data-y="1800">1800</button><button data-y="1900">1900</button><button data-y="1950">1950</button>
+        </span>
+        <label class="ck"><input id="ch-only" type="checkbox" checked> <span data-i18n="chOnly">只显示有大事的年份</span></label>
+        <label class="ck"><input id="ch-major" type="checkbox"> <span data-i18n="chMajor">只看重大事件</span></label>
+        <span id="ch-count"></span>
+        <span class="hint" data-i18n="chHint">点任意事件可跳到对应地图</span>
+      </div>
+      <div id="ch-scroll">
+        <div id="ch-head" class="ch-row">
+          <div class="ch-y" data-i18n="chYear">年份</div>
+          <div class="ch-c" data-i18n="chCn">中国</div>
+          <div class="ch-c" data-i18n="chEu">欧洲</div>
+          <div class="ch-c" data-i18n="chAm">北美</div>
+        </div>
+        <div id="ch-body"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/mobile.js"></script>
+  <script src="js/china_map.js"></script>
+  <script src="js/vendor/jiangshan_borders.js"></script>
+  <script src="js/vendor/jiangshan_periods.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/neighbors.js"></script>
+  <script src="js/data_en.js"></script>
+  <script src="js/vendor/jiangshan_en.js"></script>
+  <script src="js/data_more.js"></script>
+  <script src="js/china_annals.js"></script>
+  <script src="js/people_info.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/europe_names_zh.js"></script>
+  <script src="js/europe_data.js"></script>
+  <script src="js/region.js"></script>
+  <script src="js/americas_names_zh.js"></script>
+  <script src="js/americas_data.js"></script>
+  <script src="js/europe_annals.js"></script>
+  <script src="js/americas_annals.js"></script>
+  <script src="js/voyages_data.js"></script>
+  <script src="js/voyages_labels.js"></script>
+  <script src="js/voyages.js"></script>
+  <script src="js/literati_data.js"></script>
+  <script src="js/literati_texts.js"></script>
+  <script src="js/literati_places.js"></script>
+  <script src="js/literati.js"></script>
+  <script src="js/nameinfo.js"></script>
+  <script src="js/chronicle.js"></script>
+  <script src="js/views.js"></script>
+  <script type="module" src="js/desktop.js"></script>
+</body>
+</html>
