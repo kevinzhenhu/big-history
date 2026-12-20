@@ -1,5 +1,9 @@
 # 历·史 — 世界历史地图
 
+版本 1.0（2026 年 12 月 20 日）· 开发者：Kevin Hu（胡祯 Hu Zhen）
+
+Copyright © 2026 Kevin Hu. 本站整体按 GPL-3.0 发布（见 LICENSE.txt）；转载或分享请注明出处。
+
 ## 怎么打开
 双击 `index.html` 用浏览器打开即可，不需要联网。
 

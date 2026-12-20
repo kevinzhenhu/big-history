@@ -475,7 +475,10 @@ input[type=checkbox] { accent-color: var(--gold); }
   .person-pop { left: 50% !important; transform: translateX(-50%); top: auto !important; bottom: 16px; }
 }
 @media (max-width: 760px) {
-  #year-display .about-btn:not(#lang-btn):not(.app-btn) { display: none; }
+  /* 关于：手机上缩成 ⓘ 小圆钮 */
+  #about-btn { font-size: 0 !important; width: 26px; height: 26px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
+  #about-btn::before { content: 'i'; font-size: 14px; font-weight: 700; font-style: italic; font-family: Georgia, serif; }
+  #about { top: 96px; right: 50%; transform: translateX(50%); }
   body.en .seal { font-size: 16px; letter-spacing: 0; }
   body.en #year-text { font-size: 15px; }
   #dynasty-badge { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; }
@@ -594,3 +597,8 @@ input[type=checkbox] { accent-color: var(--gold); }
 .name-pop.with-img { grid-template-columns: 120px 1fr; }
 .np-photo { width: 120px; height: 90px; border-radius: 6px; background: #f3eee2 no-repeat; border: 1px solid var(--line); }
 .name-pop .pp-desc { max-height: 11.5em; overflow: auto; }
+
+/* 关于：版本 / 开发者 / 版权 */
+#about .ab-meta { white-space: pre-line; font-size: 12.5px; color: #5a6466; margin: 0; }
+#about .ab-first { border-top: 1px solid #e6dfcd; padding-top: 8px; margin-top: 6px; }
+#about .ab-copy { color: #8a7a5a; }
