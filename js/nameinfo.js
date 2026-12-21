@@ -88,11 +88,43 @@
     });
   }
 
+  // 古城：点古地名，显示今天的地名和历代名称（数据见 js/literati_places.js）
+  function openCity(el) {
+    const i = +el.dataset.ci, c = (window.LIT_CITIES || [])[i];
+    if (!c) return;
+    const en = isEn(), label = (el.dataset.cn || el.textContent || '').replace(/^★\s*/, '').trim();
+    if (cur === 'city|' + i + '|' + label) { close(); return; }
+    close();
+    cur = 'city|' + i + '|' + label;
+    const hist = c[2].find((n) => n[2] === label || n[3] === label);
+    const now = (hist && c[4] && c[4][hist[2]]) || c[3] || ['', ''];
+    pop = document.createElement('div'); pop.className = 'person-pop name-pop city-pop'; pop.setAttribute('role', 'dialog');
+    const x = document.createElement('button'); x.className = 'pp-x'; x.textContent = '×'; x.setAttribute('aria-label', en ? 'Close' : '关闭');
+    x.addEventListener('click', close);
+    const body = document.createElement('div'); body.className = 'pp-body';
+    const h = document.createElement('div'); h.className = 'pp-name'; h.textContent = label;
+    const nowEl = document.createElement('div'); nowEl.className = 'cp-now';
+    const k = document.createElement('span'); k.className = 'cp-k'; k.textContent = en ? 'Today' : '今';
+    const v = document.createElement('span'); v.textContent = en ? now[1] : now[0];
+    nowEl.append(k, v);
+    body.append(h, nowEl);
+    const names = [];
+    for (const n of c[2]) { const t = en ? n[3] : n[2]; if (names[names.length - 1] !== t) names.push(t); }
+    if (names.length > 1) {
+      const d = document.createElement('p'); d.className = 'pp-desc cp-hist';
+      d.textContent = (en ? 'Names through history: ' : '历代名称：') + names.join(' → ');
+      body.appendChild(d);
+    }
+    pop.append(x, body);
+    document.body.appendChild(pop);
+    place(el);
+  }
+
   // 地图本身会抓住指针来拖动，所以这里自己判断“点了一下名字”：按下和抬起位置几乎不动、时间不长、只有一根手指
   let down = null;
   document.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary) { down = null; return; }  // 第二根手指 = 双指缩放，不算点击
-    const t = e.target.closest && e.target.closest('[data-nk]');
+    const t = e.target.closest && e.target.closest('[data-nk],[data-ci]');
     down = t ? { el: t, x: e.clientX, y: e.clientY, t: Date.now() } : null;
     if (pop && !pop.contains(e.target) && !t) close();
   }, true);
@@ -101,10 +133,10 @@
     if (e.type !== 'pointerup') { down = null; return; }
     const d = down; down = null;
     if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || Date.now() - d.t > 700) return;
-    open(d.el);
+    if (d.el.dataset.ci != null) openCity(d.el); else open(d.el);
   };
   document.addEventListener('pointerup', up, true);
   document.addEventListener('pointercancel', up, true);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  window.NAMECARD = { open, close };
+  window.NAMECARD = { open, openCity, close };
 })();

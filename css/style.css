@@ -602,3 +602,12 @@ input[type=checkbox] { accent-color: var(--gold); }
 #about .ab-meta { white-space: pre-line; font-size: 12.5px; color: #5a6466; margin: 0; }
 #about .ab-first { border-top: 1px solid #e6dfcd; padding-top: 8px; margin-top: 6px; }
 #about .ab-copy { color: #8a7a5a; }
+
+/* 古城：华夏地图上的古地名，点击显示今天的地名 */
+.city-dot { fill: #3d4547; stroke: #fffdf7; stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
+.city-label { font-family: var(--serif); fill: #3d4547; paint-order: stroke; stroke: #fffdf7cc; }
+[data-ci] { pointer-events: auto !important; cursor: pointer; }
+[data-ci]:hover { fill: #7d140d !important; }
+.city-pop .cp-now { margin: 6px 0 4px; font-size: 15px; font-weight: 700; color: #1d2427; }
+.city-pop .cp-k { display: inline-block; background: #12262b; color: #e8b74a; border-radius: 4px; padding: 0 6px; margin-right: 8px; font-size: 12.5px; font-weight: 700; }
+.city-pop .cp-hist { font-size: 12.5px; color: #5a6466; }

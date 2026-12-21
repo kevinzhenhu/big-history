@@ -167,7 +167,7 @@
       }
     }
     const gC = $('lit-cities'); gC.textContent = '';
-    for (const [lon, lat, names] of window.LIT_CITIES || []) {
+    for (const [ci, [lon, lat, names]] of (window.LIT_CITIES || []).entries()) {
       const hit = names.find((n) => n[0] <= y && y <= n[1]);
       if (!hit) continue;
       const [x, yy] = P([lon, lat]);
@@ -175,6 +175,7 @@
       el('circle', { cx: x, cy: yy, 'data-r': 2.6, class: 'lit-city-dot' }, g);
       const t = el('text', { x, y: yy, 'data-x': x, 'data-y': yy, 'data-dx': 5, 'data-dy': -4, 'data-fs': 11.5, class: 'lit-city-lbl' }, g);
       t.textContent = en() ? hit[3] : hit[2];
+      t.dataset.ci = ci; t.dataset.cn = t.textContent;
     }
     const era = $('lit-era');
     era.textContent = (en() ? 'Borders: ' : '疆域：') + (B.dyn ? B.dyn.name + ' · ' : '') + fyFull(y);

@@ -52,3 +52,6 @@ Copyright © 2026 Kevin Hu. 本站整体按 GPL-3.0 发布（见 LICENSE.txt）�
 ## 地图名字卡片
 - js/names_cn.js、names_eu.js、names_am.js、names_sea.js：地图上政权、民族、地名的简介，摘自维基百科对应条目开头（CC BY-SA 4.0），每张卡片都链接回原条目。
 - img/names/s*.jpg：维基共享资源（Wikimedia Commons）上对应条目的缩略图拼图，各图版权归原作者，按其各自许可使用。
+
+## 古城古今地名（v1.1）
+华夏地图（和文人墨客地图）上的古城按年份显示当时的名称；点一下古地名，弹出今天的地名和历代名称。数据在 `js/literati_places.js`（第 4 项为今地名，第 5 项为个别古名的单独说明）。右上角“古城”开关可隐藏。

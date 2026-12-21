@@ -26,7 +26,7 @@
   const JEN = window.JIANGSHAN_EN || { titles: {}, captions: {}, overviews: {}, milestones: {} };
   const isEn = () => LANG === 'en';
   const UI = {
-    zh: { brand: '历·史', appInstall: '安装桌面应用', appOpen: '打开桌面应用', tabCn: '华夏', tabEu: '欧洲', euCur: '当前时期', euSnap: '疆域图年代', euPeople: '关键人物', wiki: '维基百科 ↗', minorEv: (i, n) => '大事件 · 第 ' + i + ' / ' + n + ' 件', tabAm: '北美', tabChron: '大事年表', tabSea: '大航海', tabLit: '文人墨客', subMap: '疆域地图', subLit: '中国文人的人生行迹与作品', subSea: '世界航海地图 · 1431 → 1836', subAm: '北美历史地图', subChron: '中国 · 欧洲 · 北美 大事对照', chYear: '年份', chCn: '中国', chEu: '欧洲', chAm: '北美', chOnly: '只显示有大事的年份', chMajor: '只看重大事件', chHint: '点任意事件可跳到对应地图', euList: '本时期大事', euGap: '—', rowPeriod: '时期', subEu: '欧洲及地中海历史地图', sub: '中国历史地图 · 夏 → 今', about: '关于', borders: '历代疆域', prov: '现代省界', ms: '阶段事件',
+    zh: { brand: '历·史', appInstall: '安装桌面应用', appOpen: '打开桌面应用', tabCn: '华夏', tabEu: '欧洲', euCur: '当前时期', euSnap: '疆域图年代', euPeople: '关键人物', wiki: '维基百科 ↗', minorEv: (i, n) => '大事件 · 第 ' + i + ' / ' + n + ' 件', tabAm: '北美', tabChron: '大事年表', tabSea: '大航海', tabLit: '文人墨客', subMap: '疆域地图', subLit: '中国文人的人生行迹与作品', subSea: '世界航海地图 · 1431 → 1836', subAm: '北美历史地图', subChron: '中国 · 欧洲 · 北美 大事对照', chYear: '年份', chCn: '中国', chEu: '欧洲', chAm: '北美', chOnly: '只显示有大事的年份', chMajor: '只看重大事件', chHint: '点任意事件可跳到对应地图', euList: '本时期大事', euGap: '—', rowPeriod: '时期', subEu: '欧洲及地中海历史地图', sub: '中国历史地图 · 夏 → 今', about: '关于', borders: '历代疆域', prov: '现代省界', ms: '阶段事件', cities: '古城',
       cur: '当前朝代', phase: '疆域阶段', msTitle: '本阶段大事', prev: '‹ 上一件大事', next: '下一件大事 ›',
       speed: '速度', slow: '慢', mid: '中', fast: '快', jump: '跳到', yr: '年', tl: '时间轴',
       hint: '点击或拖动任意一根轴都能选年份 · ←→ 键逐年移动', rowYear: '年份', rowDyn: '朝代', rowEv: '大事件',
@@ -36,7 +36,7 @@
       about2: '地图上的历代边界为示意，并非精确的测绘边界。',
       about3: '版本 1.0 · 2026 年 12 月 20 日发布\n开发者：Kevin Hu（胡祯）',
       about4: '© 2026 Kevin Hu（胡祯）著作权所有 · 转载或分享请注明出处' },
-    en: { brand: 'The Big History', appInstall: 'Install app', appOpen: 'Open app', tabCn: 'China', tabEu: 'Europe', euCur: 'Current period', euSnap: 'Border map', euPeople: 'Key figures', wiki: 'Wikipedia ↗', minorEv: (i, n) => 'Event · ' + i + ' of ' + n, tabAm: 'North America', tabChron: 'Chronicle', tabSea: 'Voyages', tabLit: 'Literati', subMap: 'Historical map', subLit: 'Life journeys and works of Chinese writers', subSea: 'Voyages of Discovery · 1431 → 1836', subAm: 'Historical Atlas of North America', subChron: 'China · Europe · North America side by side', chYear: 'Year', chCn: 'China', chEu: 'Europe', chAm: 'North America', chOnly: 'Only years with events', chMajor: 'Major events only', chHint: 'Click any event to open it on the map', euList: 'Events in this period', euGap: '—', rowPeriod: 'Period', subEu: 'Historical Atlas of Europe & the Mediterranean', sub: 'Historical Atlas of China · Xia → Today', about: 'About', borders: 'Historical borders', prov: 'Modern provinces', ms: 'Stage events',
+    en: { brand: 'The Big History', appInstall: 'Install app', appOpen: 'Open app', tabCn: 'China', tabEu: 'Europe', euCur: 'Current period', euSnap: 'Border map', euPeople: 'Key figures', wiki: 'Wikipedia ↗', minorEv: (i, n) => 'Event · ' + i + ' of ' + n, tabAm: 'North America', tabChron: 'Chronicle', tabSea: 'Voyages', tabLit: 'Literati', subMap: 'Historical map', subLit: 'Life journeys and works of Chinese writers', subSea: 'Voyages of Discovery · 1431 → 1836', subAm: 'Historical Atlas of North America', subChron: 'China · Europe · North America side by side', chYear: 'Year', chCn: 'China', chEu: 'Europe', chAm: 'North America', chOnly: 'Only years with events', chMajor: 'Major events only', chHint: 'Click any event to open it on the map', euList: 'Events in this period', euGap: '—', rowPeriod: 'Period', subEu: 'Historical Atlas of Europe & the Mediterranean', sub: 'Historical Atlas of China · Xia → Today', about: 'About', borders: 'Historical borders', prov: 'Modern provinces', ms: 'Stage events', cities: 'Old cities',
       cur: 'Current dynasty', phase: 'Border stage', msTitle: 'Events in this stage', prev: '‹ Previous', next: 'Next ›',
       speed: 'Speed', slow: 'Slow', mid: 'Medium', fast: 'Fast', jump: 'Go to', yr: '', tl: 'Timeline',
       hint: 'Click or drag any row to pick a year · ← → to step', rowYear: 'Year', rowDyn: 'Dynasty', rowEv: 'Events',
@@ -281,6 +281,7 @@
   toggle('tg-borders', ['layer-borders', 'layer-border-labels', 'layer-nb-labels']);
   toggle('tg-prov', ['layer-prov-lines']);
   toggle('tg-ms', ['layer-milestones']);
+  toggle('tg-city', ['layer-cities']);
 
   /* ================= 历代疆域 ================= */
   const RIVAL_COLORS = ['#7fb3d5', '#e3b448', '#8fbf6a', '#c98b5b', '#a98bd1', '#e07a8a', '#5fbfb0',
@@ -395,8 +396,41 @@
       const t = svgEl('text', { class: 'capital-label', x, y });
       Object.assign(t.dataset, { fs: 13, x, y, dx: -8, dy: -7 });
       t.textContent = '★ ' + names[ci];
+      const k = cityNear(c.coord);
+      if (k >= 0) { t.dataset.ci = k; t.dataset.cn = names[ci]; }
       g.appendChild(t);
     }
+  }
+
+  /* ================= 古城（按年份显示当时的名称，点一下显示今天的地名） ================= */
+  const CITIES = window.LIT_CITIES || [];
+  function cityNear(coord, max = 0.6) {
+    let best = -1, bd = max;
+    CITIES.forEach((c, i) => { const d = Math.hypot(c[0] - coord[0], c[1] - coord[1]); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  let cityKey = null;
+  function drawCities(y, dyn) {
+    const caps = dyn ? dyn.capitals.map((c) => c.coord) : [];
+    const shown = [];
+    CITIES.forEach((c, i) => {
+      const hit = c[2].find((n) => n[0] <= y && y <= n[1]);
+      if (hit && !caps.some((p) => Math.hypot(p[0] - c[0], p[1] - c[1]) < 0.6)) shown.push([i, hit]);
+    });
+    const key = (isEn() ? 'e' : 'z') + shown.map(([i, h]) => i + h[2]).join();
+    if (key === cityKey) return;
+    cityKey = key;
+    const g = $('layer-cities'); g.textContent = '';
+    for (const [i, hit] of shown) {
+      const [x, yy] = proj([CITIES[i][0], CITIES[i][1]]);
+      const dot = svgEl('circle', { class: 'city-dot', cx: x, cy: yy }); dot.dataset.r = 2.6;
+      const t = svgEl('text', { class: 'city-label', x, y: yy });
+      Object.assign(t.dataset, { fs: 11.5, x, y: yy, dx: 5, dy: -4, ci: i });
+      t.textContent = isEn() ? hit[3] : hit[2];
+      t.dataset.cn = t.textContent;
+      g.append(dot, t);
+    }
+    sizeAll();
   }
 
   /* ================= 重大事件（地图上始终显示） ================= */
@@ -446,6 +480,14 @@
         setA(m.t, 'x', ok[0]); setA(m.t, 'y', ok[1]);
         setA(m.t, 'text-anchor', ok[2]); m.t.style.display = '';
       } else m.t.style.display = 'none';
+    }
+    // 古城名字：和上面已放好的文字重叠就先藏起来（放大地图后会再出现）
+    for (const t of document.querySelectorAll('.city-label')) {
+      const x = +t.dataset.x + 5 * K, y = +t.dataset.y - 4 * K, w = textW(t.textContent, 11.5) * K, h = 12 * K;
+      const box = [x, y - h, x + w, y + 2 * K];
+      const hit = placed.some((p) => box[0] < p[2] && box[2] > p[0] && box[1] < p[3] && box[3] > p[1]);
+      t.style.display = hit ? 'none' : '';
+      if (!hit) placed.push(box);
     }
   }
   const prio = (i) => (i === state.selected ? 3 : markers[i].g.classList.contains('active') ? 2 : 0) - Math.abs(EVENTS[i].year - state.year) / 1e5;
@@ -717,6 +759,7 @@
       $('map-note').textContent = note;
     }
     drawNeighborNames(y, info);
+    drawCities(y, d);
     const pStart = info ? info.start + ':' + info.end : null;
     if (pStart !== state.phaseStart) { state.phaseStart = pStart; drawMilestones(info); }
 
